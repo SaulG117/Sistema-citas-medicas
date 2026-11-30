@@ -1,4 +1,3 @@
-// src/modules/notificaciones/FormateadorMensajesClinicos.ts
 import {
   ContextoEventoDTO,
   DestinatarioDTO,
