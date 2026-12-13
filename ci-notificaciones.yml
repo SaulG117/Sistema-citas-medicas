@@ -1,0 +1,46 @@
+name: CI - Módulo de Notificaciones
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - "feature/**"
+      - "refactor/**"
+      - "ci/**"
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  validar-integracion:
+    name: Compilar y Ejecutar Pruebas Automatizadas
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Obtener código fuente del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar entorno Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Instalar dependencias del proyecto
+        run: npm ci
+
+      - name: Verificar compilación TypeScript
+        run: npx tsc --noEmit
+
+      - name: Ejecutar pruebas unitarias e integración con Jest
+        run: npx jest --verbose --ci
+
+      - name: Generar resumen de ejecución en el flujo
+        if: always()
+        run: |
+          echo "### Resumen de Ejecución CI - Módulo de Notificaciones" >> $GITHUB_STEP_SUMMARY
+          echo "- Proyecto: Sistema Digital de Gestión de Citas Médicas" >> $GITHUB_STEP_SUMMARY
+          echo "- Rama / Evento: ${{ github.ref_name }} (${{ github.event_name }})" >> $GITHUB_STEP_SUMMARY
+          echo "- Estado del job: ${{ job.status }}" >> $GITHUB_STEP_SUMMARY
