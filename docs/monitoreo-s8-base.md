@@ -5,8 +5,6 @@
 
 ## Medición inicial (ejecución secuencial de referencia)
 - **Tiempo total (local sin red):** ~420 ms.
-- **Tiempo proyectado (latencia de 25 ms por envío):** ~2,750 ms (por encima del umbral de referencia de 2,000 ms / `RNF-02`).
-- **Latencia promedio por notificación:** ~4.2 ms (local) / ~27.5 ms (simulado).
 - **Tiempo proyectado (latencia simulada de 25 ms por envío):** ~2,750 ms (por encima del umbral de referencia de 2,000 ms / `RNF-02`).
 - **Latencia promedio por notificación:** ~4.2 ms (local) / ~27.5 ms.
 - **Incidencias observadas:** 10 fallos en canal primario (resueltos por respaldo a `EMAIL` cuando estaba habilitado) y 1 caso límite de nombre vacío/espacios.
